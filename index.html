@@ -188,10 +188,10 @@ dialog p{font-size:14px;color:var(--ink-soft);margin-bottom:10px}
 #view-museum #scene-container:active{cursor:grabbing}
 #view-museum #scene-container canvas{display:block;width:100%;height:100%;touch-action:none}
 #view-museum .stage-title{position:absolute;left:22px;top:18px;pointer-events:none;max-width:min(60%,420px)}
-#view-museum .chapter-eyebrow{font-size:12px;letter-spacing:3px;color:#7a4a2b;margin-bottom:6px}
-#view-museum .pb-h{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4.6vw,44px);letter-spacing:3px;line-height:1.25;color:#3a2a1c}
-#view-museum .chapter-sub{font-family:var(--serif);font-size:clamp(14px,2vw,19px);color:#7a4a2b;margin-top:2px}
-#view-museum .chapter-hintline{font-size:12.5px;color:#7c6a4f;margin-top:8px}
+#view-museum .chapter-eyebrow{font-size:12px;letter-spacing:3px;color:#c9a24b;margin-bottom:6px}
+#view-museum .pb-h{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4.6vw,44px);letter-spacing:3px;line-height:1.25;color:#f3e7c8}
+#view-museum .chapter-sub{font-family:var(--serif);font-size:clamp(14px,2vw,19px);color:#e0cfa6;margin-top:2px}
+#view-museum .chapter-hintline{font-size:12.5px;color:#b3a184;margin-top:8px}
 #view-museum .stage-actions{position:absolute;right:16px;top:16px;display:flex;gap:8px;flex-wrap:wrap}
 #view-museum .stage-actions button{font-size:13px;padding:8px 14px;min-height:40px;
   background:rgba(250,243,224,.9);color:#7a4a2b;border:1.5px solid #7a4a2b;border-radius:999px}
@@ -254,6 +254,69 @@ dialog#pb-toc .toc-close{width:100%}
   #view-museum .chapter-nav button{min-width:calc(50% - 4px);flex:none;width:calc(50% - 4px)}
   #view-museum .chapter-nav button:last-child{width:100%}
 }
+
+/* ===== 首页一屏 · 图2式四板块 ===== */
+#view-home .hero-compact{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:34px 0 26px}
+#view-home .hero-compact h1{font-size:clamp(26px,3.6vw,44px)}
+#view-home .hero-side{color:var(--ink-soft);font-size:15px;line-height:1.9;text-align:right;padding-bottom:6px}
+.shelf-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;will-change:transform}
+.shelf-card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(42,39,35,.14)}
+.shelf-card.lift{transform:translateY(-18px) scale(1.025);box-shadow:0 26px 48px rgba(42,39,35,.2);border-color:var(--cinnabar)}
+.shelf-card.lift .arrow{transform:rotate(45deg)}
+.shelf-link .arrow{transition:transform .28s ease}
+@media (min-width:960px){
+  #view-home .shelf-card{flex-direction:row;min-height:0}
+  #view-home .shelf-visual{width:36%;flex:none;min-height:0}
+  #view-home .shelf-visual svg{width:72%;height:auto;max-height:62%}
+  #view-home .shelf-body{justify-content:center;gap:6px}
+}
+/* 首页任何宽度都一屏无滚动 */
+body[data-route="home"] footer{display:none}
+#view-home.active{height:calc(100dvh - 64px);display:flex;flex-direction:column;padding-bottom:14px}
+#view-home .hero-compact{padding:20px 0 14px}
+#view-home .shelf-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+#view-home .shelf-card{min-height:0}
+#view-home .shelf-visual{min-height:0}
+@media (max-width:959px){
+  #view-home .hero-side{display:none}
+  #view-home .hero-compact h1{font-size:23px}
+  #view-home .hero-kicker{font-size:12px;margin-bottom:6px}
+  #view-home .shelf-grid{gap:10px}
+  #view-home .shelf-visual{min-height:56px;flex:none}
+  #view-home .shelf-visual svg{width:42px;height:42px}
+  #view-home .shelf-body{padding:10px 12px;gap:3px}
+  #view-home .shelf-body h3{font-size:18px}
+  #view-home .shelf-body p{font-size:11.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #view-home .shelf-meta{display:none}
+  #view-home .shelf-link{padding-top:4px;font-size:12px}
+  #view-home .shelf-link .arrow{width:22px;height:22px}
+  #view-home .shelf-tag{font-size:10px}
+  #view-home .shelf-num{top:8px;left:12px;font-size:10px}
+}
+.tl-group{grid-column:1/-1;margin-top:26px;padding:10px 16px;background:var(--bronze);color:var(--paper);
+  font-family:var(--serif);font-weight:700;letter-spacing:3px;border-radius:8px;font-size:17px}
+/* ===== 游戏三类 ===== */
+.game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.game-tabs button{padding:10px 22px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px;color:var(--ink-soft)}
+.game-tabs button:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.game-tabs button.active{background:var(--cinnabar);border-color:var(--cinnabar);color:var(--paper);font-weight:600}
+.schulte-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:8px;font-size:14px}
+.schulte-bar select{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-family:inherit}
+.match-dynasty{font-family:var(--serif);color:var(--cinnabar);font-size:20px}
+#schulte-box{display:grid;gap:8px;max-width:440px;margin:14px auto 0}
+#schulte-box button{aspect-ratio:1;font-size:clamp(18px,3vw,26px);font-weight:700;font-family:var(--serif);
+  background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);min-height:44px}
+#schulte-box button:hover{border-color:var(--bronze)}
+#schulte-box button.hit{background:var(--bronze);color:var(--paper);border-color:var(--bronze)}
+#schulte-box button.err{animation:shake .3s;border-color:var(--cinnabar);color:var(--cinnabar)}
+#match-box{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media (min-width:640px){ #match-box{grid-template-columns:repeat(4,1fr)} }
+#match-box button{min-height:64px;padding:10px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  font-size:15px;font-family:var(--serif);color:var(--ink);transition:transform .3s,opacity .3s}
+#match-box button:hover{border-color:var(--bronze);transform:translateY(-2px)}
+#match-box button.gone{transform:scale(.6);opacity:0;pointer-events:none}
+#match-box button.err{animation:shake .3s;border-color:var(--cinnabar);color:var(--cinnabar)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 </style>
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap">
@@ -284,20 +347,14 @@ dialog#pb-toc .toc-close{width:100%}
 <main class="wrap">
 
   <!-- ===== 视图：大厅 ===== -->
-  <section class="view" id="view-home">
-    <div class="hero">
-      <div class="hero-kicker">历史回溯官 · 随时开馆</div>
-      <h1>把五千年，<br>翻成<span class="accent">一页页</span>。</h1>
-      <p class="hero-sub">这里是一座能随身带走的历史博物馆：朝代展厅已升级为一本会弹起五千年文明的 3D 立体绘本，一条年表贯通古今，还有游戏和工具帮你把年代记得更牢。进来随便翻翻。</p>
-      <span class="seal hero-seal" aria-hidden="true">溯</span>
-      <div class="river" aria-hidden="true">
-        <div class="river-track" id="river-track">
-          <span>约前2070 · 夏</span><span>约前1600 · 商</span><span>前1046 · 西周</span><span class="hot">前221 · 秦统一</span><span>前202 · 汉</span><span>220 · 三国</span><span>581 · 隋</span><span class="hot">618 · 唐</span><span>960 · 宋</span><span>1271 · 元</span><span>1368 · 明</span><span>1644 · 清</span><span class="hot">1949 · 新中国</span>
-        </div>
+    <section class="view" id="view-home">
+    <div class="hero hero-compact">
+      <div>
+        <div class="hero-kicker">历史回溯官 · 随时开馆</div>
+        <h1>把五千年，翻成<span class="accent">一页页</span>。</h1>
       </div>
+      <p class="hero-side">就是为好奇而生。<br>而且很好玩。↙</p>
     </div>
-
-    <div class="section-head"><h2>四间屋子，随便逛。</h2><span class="count">为好奇而造 · 免费入场</span></div>
     <div class="shelf-grid">
       <a class="shelf-card" href="#/museum">
         <div class="shelf-visual v-green"><span class="shelf-num">展厅 01</span>
@@ -307,7 +364,7 @@ dialog#pb-toc .toc-close{width:100%}
           <span class="shelf-tag">3D 立体绘本</span>
           <h3>朝代展厅</h3>
           <p>总览、先秦、秦汉、魏晋隋唐、宋元明清五章立体书：拖动旋转、滚轮缩放，点击文物读故事。</p>
-          <div class="shelf-meta">总览 · 先秦 · 秦汉 · 魏晋隋唐 · 宋元明清</div>
+          <div class="shelf-meta">五章立体图鉴 · 7 板块</div>
           <span class="shelf-link">进展厅看看<span class="arrow">→</span></span>
         </div>
       </a>
@@ -318,8 +375,8 @@ dialog#pb-toc .toc-close{width:100%}
         <div class="shelf-body">
           <span class="shelf-tag">考考你的年代感</span>
           <h3>时光游戏</h3>
-          <p>玄武门之变发生在哪一年？把四件大事按先后排好，需要多久？</p>
-          <div class="shelf-meta">猜年份 · 时间线排序</div>
+          <p>答题考记忆，舒尔特练专注，朝代消消乐把事物归回它的时代。</p>
+          <div class="shelf-meta">答题模式 · 舒尔特方块 · 朝代消消乐</div>
           <span class="shelf-link">来玩一局<span class="arrow">→</span></span>
         </div>
       </a>
@@ -342,8 +399,8 @@ dialog#pb-toc .toc-close{width:100%}
         <div class="shelf-body">
           <span class="shelf-tag">一轴贯通古今</span>
           <h3>千年年表</h3>
-          <p>从夏到新中国，十九个节点串成一条竖轴，顺着读一遍，骨架就立起来了。</p>
-          <div class="shelf-meta">19 个朝代与时代节点</div>
+          <p>从夏到新时代，古代、近代、现代三段一轴读完，骨架就立起来了。</p>
+          <div class="shelf-meta">古代 · 近代 · 现代</div>
           <span class="shelf-link">顺着年表读<span class="arrow">→</span></span>
         </div>
       </a>
@@ -385,28 +442,64 @@ dialog#pb-toc .toc-close{width:100%}
   <section class="view" id="view-timeline">
     <div class="page-hero">
       <h2>千年年表。</h2>
-      <p>不必一次背下来，顺着读一遍，先让骨架立起来。朱砂标记的是展厅里详细讲到的时代。</p>
+      <p>从远古夏禹到新时代，古代、近代、现代三段一气贯通。朱砂标记的是展厅里详细讲到的时代。</p>
     </div>
     <div class="timeline" id="full-timeline"></div>
   </section>
 
   <!-- ===== 视图：时光游戏 ===== -->
-  <section class="view" id="view-games">
+    <section class="view" id="view-games">
     <div class="page-hero">
       <h2>时光游戏。</h2>
-      <p>读史最好的复习，是跟自己打个赌。两副游戏架：猜年份考记忆，排序考脉络。</p>
+      <p>三种玩法：答题考记忆，舒尔特方块练专注，朝代消消乐把事物归回它的时代。</p>
+    </div>
+    <div class="game-tabs" role="tablist">
+      <button class="active" data-gtab="quiz" type="button" role="tab" aria-selected="true">答题模式</button>
+      <button data-gtab="schulte" type="button" role="tab" aria-selected="false">舒尔特方块</button>
+      <button data-gtab="match" type="button" role="tab" aria-selected="false">朝代消消乐</button>
     </div>
 
-    <div class="game-panel">
-      <h3>猜年份</h3>
-      <p class="game-desc">每轮随机抽 5 题，答完看你能拿几分。</p>
-      <div id="quiz-box"></div>
+    <div class="game-pane" id="pane-quiz">
+      <div class="game-panel">
+        <h3>猜年份</h3>
+        <p class="game-desc">每轮随机抽 5 题，答完看你能拿几分。</p>
+        <div id="quiz-box"></div>
+      </div>
+      <div class="game-panel">
+        <h3>时间线排序</h3>
+        <p class="game-desc">四件大事被打乱了，按「从早到晚」的顺序依次点击，再交卷。</p>
+        <div id="sort-box"></div>
+      </div>
     </div>
 
-    <div class="game-panel">
-      <h3>时间线排序</h3>
-      <p class="game-desc">四件大事被打乱了，按「从早到晚」的顺序依次点击，再交卷。</p>
-      <div id="sort-box"></div>
+    <div class="game-pane" id="pane-schulte" hidden>
+      <div class="game-panel">
+        <h3>舒尔特方块</h3>
+        <p class="game-desc">按 1 → 25 的顺序尽快点完所有数字，练的就是专注力与眼力。</p>
+        <div class="schulte-bar">
+          <label>难度 <select id="schulte-size"><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5" selected>5 × 5</option></select></label>
+          <span>用时 <strong id="schulte-time">0.0</strong> s</span>
+          <span>最佳 <strong id="schulte-best">—</strong></span>
+          <button class="ghost-btn" id="schulte-restart" type="button">重开一局</button>
+        </div>
+        <p class="quiz-feedback" id="schulte-feedback">从 1 开始，按顺序点击。</p>
+        <div id="schulte-box"></div>
+      </div>
+    </div>
+
+    <div class="game-pane" id="pane-match" hidden>
+      <div class="game-panel">
+        <h3>朝代消消乐</h3>
+        <p class="game-desc">看题目里的朝代，把属于它的事物、人物、制度一一点出来消除；点错了不算，别被其他朝代带跑。</p>
+        <div class="schulte-bar">
+          <span>本局题目：<strong class="match-dynasty" id="match-dynasty">—</strong></span>
+          <span>已消除 <strong id="match-progress">0 / 6</strong></span>
+          <span>误点 <strong id="match-wrong">0</strong> 次</span>
+          <button class="ghost-btn" id="match-next" type="button">换个朝代</button>
+        </div>
+        <p class="quiz-feedback" id="match-feedback"></p>
+        <div id="match-box"></div>
+      </div>
     </div>
   </section>
 
@@ -461,25 +554,54 @@ dialog#pb-toc .toc-close{width:100%}
 
 /* ===== 数据 ===== */
 var TIMELINE = [
-  {y:"约前2070", t:"夏", d:"传说中大禹传子，家天下开端，二里头遗址常被与之联系。", hot:false},
-  {y:"约前1600", t:"商", d:"甲骨文与青铜礼器，让这个时代成为有文字可考的起点。", hot:false},
-  {y:"前1046", t:"西周", d:"牧野之战后分封诸侯，礼乐制度奠基。", hot:false},
-  {y:"前770", t:"春秋", d:"周平王东迁洛邑，诸侯争霸，百家争鸣的前奏。", hot:false},
-  {y:"前475", t:"战国", d:"七雄并立，变法图强，铁器与郡县萌芽。", hot:false},
+  {g:"古代史 · 约前2070—1840"},
+  {y:"约前2070", t:"夏", d:"传说中大禹传子，家天下开端，二里头遗址常被与之联系。"},
+  {y:"约前1600", t:"商", d:"甲骨文与青铜礼器，让这个时代成为有文字可考的起点。"},
+  {y:"前1046", t:"西周", d:"牧野之战后分封诸侯，礼乐制度奠基。"},
+  {y:"前770", t:"春秋", d:"周平王东迁洛邑，诸侯争霸，百家争鸣的前奏。"},
+  {y:"前475", t:"战国", d:"七雄并立，变法图强，铁器与郡县萌芽。"},
   {y:"前221", t:"秦", d:"首次大一统，书同文、车同轨、行郡县。", hot:true},
   {y:"前202", t:"汉", d:"四百年汉家天下，丝路开通，造纸术问世。", hot:true},
-  {y:"220", t:"三国", d:"魏蜀吴鼎立，英雄故事被讲了一千八百年。", hot:false},
-  {y:"266", t:"晋", d:"短暂统一后南北分治，衣冠南渡。", hot:false},
-  {y:"420", t:"南北朝", d:"政权更迭频繁，民族交融与石窟艺术兴盛。", hot:false},
-  {y:"581", t:"隋", d:"再归一统，开科举、修大运河。", hot:false},
+  {y:"220", t:"三国", d:"魏蜀吴鼎立，英雄故事被讲了一千八百年。"},
+  {y:"266", t:"晋", d:"短暂统一后南北分治，衣冠南渡。"},
+  {y:"420", t:"南北朝", d:"政权更迭频繁，民族交融与石窟艺术兴盛。"},
+  {y:"581", t:"隋", d:"再归一统，开科举、修大运河。"},
   {y:"618", t:"唐", d:"贞观开元接连盛世，长安万国来朝。", hot:true},
-  {y:"907", t:"五代十国", d:"唐亡后五十余年分裂，终由宋收束。", hot:false},
+  {y:"907", t:"五代十国", d:"唐亡后五十余年分裂，终由宋收束。"},
   {y:"960", t:"宋", d:"文化、科技与市井经济的高峰。", hot:true},
   {y:"1271", t:"元", d:"横跨欧亚的帝国，青花瓷与元曲登场。", hot:true},
   {y:"1368", t:"明", d:"郑和下西洋，迁都北京，修长城。", hot:true},
-  {y:"1644", t:"清", d:"最后一个大一统帝制王朝，1912 年终结。", hot:true},
-  {y:"1912", t:"中华民国", d:"清帝退位，亚洲第一个共和国诞生。", hot:false},
-  {y:"1949", t:"中华人民共和国", d:"10 月 1 日开国大典，历史翻开新页。", hot:false}
+  {y:"1644", t:"清", d:"最后一个大一统帝制王朝，前期康乾盛世。", hot:true},
+  {g:"近代史 · 1840—1949"},
+  {y:"1840", t:"鸦片战争", d:"中国近代史的开端，开始沦为半殖民地半封建社会。"},
+  {y:"1851", t:"太平天国运动", d:"金田起义爆发，席卷半壁江山的农民战争。"},
+  {y:"1861", t:"洋务运动", d:"自强求富，近代工业与海军起步。"},
+  {y:"1894", t:"甲午中日战争", d:"北洋水师覆没，次年签订《马关条约》。"},
+  {y:"1898", t:"戊戌变法", d:"百日维新，救亡与变革的一次尝试。"},
+  {y:"1900", t:"八国联军侵华", d:"次年《辛丑条约》签订，民族危机空前加深。"},
+  {y:"1911", t:"辛亥革命", d:"武昌起义爆发，推翻两千余年帝制。"},
+  {y:"1912", t:"中华民国成立", d:"清帝退位，亚洲第一个共和国诞生。"},
+  {y:"1915", t:"新文化运动", d:"民主与科学，思想解放的春潮。"},
+  {y:"1919", t:"五四运动", d:"新民主主义革命的开端。"},
+  {y:"1921", t:"中国共产党成立", d:"开天辟地的大事变，中国革命面貌焕然一新。"},
+  {y:"1927", t:"南昌起义", d:"打响武装反抗国民党反动派的第一枪，人民军队诞生。"},
+  {y:"1931", t:"九一八事变", d:"东北沦陷，局部抗战开始。"},
+  {y:"1935", t:"遵义会议", d:"生死攸关的伟大转折。"},
+  {y:"1937", t:"七七事变", d:"全民族抗战爆发。"},
+  {y:"1945", t:"抗日战争胜利", d:"近代以来反抗外敌入侵第一次取得完全胜利。"},
+  {g:"现代史 · 1949 至今"},
+  {y:"1949", t:"中华人民共和国成立", d:"10 月 1 日开国大典，历史翻开新页。"},
+  {y:"1956", t:"社会主义基本制度建立", d:"三大改造基本完成。"},
+  {y:"1964", t:"第一颗原子弹爆炸成功", d:"国防科技实现重大突破。"},
+  {y:"1970", t:"东方红一号", d:"第一颗人造卫星发射成功，太空响起中国声音。"},
+  {y:"1978", t:"改革开放", d:"十一届三中全会召开，现代化建设新时期开启。"},
+  {y:"1997", t:"香港回归", d:"一国两制从构想变为现实；1999 年澳门回归。"},
+  {y:"2001", t:"加入世界贸易组织", d:"深度融入全球经济。"},
+  {y:"2008", t:"北京奥运会", d:"百年奥运梦圆。"},
+  {y:"2010", t:"上海世博会", d:"城市，让生活更美好。"},
+  {y:"2020", t:"全面建成小康社会", d:"第一个百年奋斗目标实现。"},
+  {y:"2021", t:"中国共产党成立100周年", d:"百年恰是风华正茂。"},
+  {y:"2024", t:"新中国成立75周年", d:"中国式现代化全面推进。"}
 ];
 var DYNASTY_RANGES = [
   [618,907,"唐"],[960,1279,"宋"],[1271,1368,"元"],[1368,1644,"明"],[1644,1912,"清"],
@@ -540,6 +662,7 @@ function router(){
   if(ROUTES.indexOf(route) === -1){ route = "home"; }
   document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
   document.getElementById("view-" + route).classList.add("active");
+  document.body.dataset.route = route;
   document.querySelectorAll("#topnav a").forEach(function(a){
     a.classList.toggle("active", a.getAttribute("data-route") === route);
   });
@@ -552,18 +675,13 @@ window.addEventListener("hashchange", router);
   var host = document.getElementById("full-timeline");
   var html = "";
   TIMELINE.forEach(function(item, i){
+    if(item.g){ html += '<div class="tl-group">' + item.g + '</div>'; return; }
     var cls = "tl-axis" + (i === 0 ? " first" : "") + (i === TIMELINE.length - 1 ? " last" : "") + (item.hot ? " hot" : "");
     html += '<div class="tl-year">' + item.y + '</div>' +
             '<div class="' + cls + '"><span class="tl-dot"></span></div>' +
             '<div class="tl-body"><h4>' + item.t + '</h4><p>' + item.d + '</p></div>';
   });
   host.innerHTML = html;
-})();
-
-/* ===== 大厅长河：内容复制一份实现无缝流动 ===== */
-(function(){
-  var track = document.getElementById("river-track");
-  track.innerHTML += track.innerHTML;
 })();
 
 /* ===== 关于弹窗 ===== */
@@ -741,8 +859,149 @@ document.getElementById("otd-btn").addEventListener("click", function(){
   }).join("");
 });
 
+
+/* ===== 首页卡片：单击上提后跳转 ===== */
+document.querySelectorAll(".shelf-card").forEach(function(card){
+  card.addEventListener("click", function(e){
+    e.preventDefault();
+    var href = card.getAttribute("href");
+    card.classList.add("lift");
+    setTimeout(function(){ location.hash = href; card.classList.remove("lift"); }, 280);
+  });
+});
+
+/* ===== 游戏三类：选项卡 ===== */
+document.querySelectorAll("[data-gtab]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-gtab]").forEach(function(b){
+      b.classList.toggle("active", b === btn);
+      b.setAttribute("aria-selected", b === btn ? "true" : "false");
+    });
+    ["quiz","schulte","match"].forEach(function(k){
+      document.getElementById("pane-" + k).hidden = (k !== btn.dataset.gtab);
+    });
+  });
+});
+
+/* ===== 游戏二：舒尔特方块 ===== */
+var schulteState = {next:1, total:25, start:0, timer:null, errors:0};
+function schulteStart(){
+  var size = parseInt(document.getElementById("schulte-size").value, 10);
+  var n = size * size;
+  schulteState = {next:1, total:n, start:0, timer:null, errors:0};
+  if(schulteState.timer) clearInterval(schulteState.timer);
+  var nums = shuffled(Array.from({length:n}, function(_, i){ return i + 1; }));
+  var box = document.getElementById("schulte-box");
+  box.style.gridTemplateColumns = "repeat(" + size + ",1fr)";
+  box.innerHTML = nums.map(function(v){ return '<button type="button" data-v="' + v + '">' + v + '</button>'; }).join("");
+  document.getElementById("schulte-time").textContent = "0.0";
+  document.getElementById("schulte-feedback").textContent = "从 1 开始，按顺序点击。";
+  var best = localStorage.getItem("schulte-best-" + size);
+  document.getElementById("schulte-best").textContent = best ? best + " s" : "—";
+  box.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = parseInt(b.dataset.v, 10);
+      if(v !== schulteState.next){
+        schulteState.errors++;
+        b.classList.add("err"); setTimeout(function(){ b.classList.remove("err"); }, 320);
+        document.getElementById("schulte-feedback").textContent = "现在该点 " + schulteState.next + "，别着急。";
+        return;
+      }
+      if(!schulteState.start){
+        schulteState.start = performance.now();
+        schulteState.timer = setInterval(function(){
+          document.getElementById("schulte-time").textContent = ((performance.now() - schulteState.start) / 1000).toFixed(1);
+        }, 100);
+      }
+      b.classList.add("hit");
+      schulteState.next++;
+      if(schulteState.next > schulteState.total){
+        clearInterval(schulteState.timer);
+        var t = ((performance.now() - schulteState.start) / 1000).toFixed(1);
+        var key = "schulte-best-" + size;
+        var old = parseFloat(localStorage.getItem(key) || "99999");
+        if(parseFloat(t) < old){ localStorage.setItem(key, t); document.getElementById("schulte-best").textContent = t + " s"; }
+        document.getElementById("schulte-feedback").textContent = "完成！用时 " + t + " 秒，误点 " + schulteState.errors + " 次。再来一局冲纪录？";
+      }else{
+        document.getElementById("schulte-feedback").textContent = "下一个：" + schulteState.next;
+      }
+    });
+  });
+}
+document.getElementById("schulte-restart").addEventListener("click", schulteStart);
+document.getElementById("schulte-size").addEventListener("change", schulteStart);
+schulteStart();
+
+/* ===== 游戏三：朝代消消乐 ===== */
+var MATCH_SETS = [
+  {dynasty:"秦朝", right:["兵马俑","郡县制","小篆","统一度量衡","驰道","阿房宫"],
+   wrong:["开元盛世","活字印刷","青花瓷","郑和下西洋","《兰亭序》","贞观之治"]},
+  {dynasty:"汉朝", right:["丝绸之路","张骞通西域","《史记》","蔡伦造纸","文景之治","长信宫灯"],
+   wrong:["大运河","科举制","唐三彩","交子","元曲","《红楼梦》"]},
+  {dynasty:"唐朝", right:["贞观之治","开元盛世","唐三彩","李白","玄奘西行","安史之乱"],
+   wrong:["郡县制","甲骨文","《本草纲目》","紫禁城","编钟","蔡伦造纸"]},
+  {dynasty:"宋朝", right:["活字印刷","《清明上河图》","交子","苏轼","指南针航海","《梦溪笔谈》"],
+   wrong:["郑和宝船","甲骨文","贞观之治","长信宫灯","郡县制","元青花"]},
+  {dynasty:"元朝", right:["元青花","元曲","忽必烈","行省制度","马可·波罗","大都"],
+   wrong:["小篆","文景之治","唐三彩","活字印刷","康熙","《诗经》"]},
+  {dynasty:"明清", right:["紫禁城","郑和下西洋","《永乐大典》","《本草纲目》","《红楼梦》","康熙"],
+   wrong:["甲骨文","张骞通西域","唐三彩","阿房宫","编钟","文景之治"]}
+];
+var matchState = {set:0, cleared:0, wrong:0, locked:false};
+function matchStart(next){
+  if(next){ matchState.set = (matchState.set + 1) % MATCH_SETS.length; }
+  var data = MATCH_SETS[matchState.set];
+  matchState.cleared = 0; matchState.wrong = 0; matchState.locked = false;
+  document.getElementById("match-dynasty").textContent = data.dynasty;
+  document.getElementById("match-progress").textContent = "0 / " + data.right.length;
+  document.getElementById("match-wrong").textContent = "0";
+  document.getElementById("match-feedback").textContent = "把属于「" + data.dynasty + "」的词卡全部点出来。";
+  var cards = shuffled(data.right.map(function(w){ return {w:w, ok:true}; })
+    .concat(data.wrong.map(function(w){ return {w:w, ok:false}; })));
+  document.getElementById("match-box").innerHTML = cards.map(function(c){
+    return '<button type="button" data-ok="' + (c.ok ? 1 : 0) + '">' + c.w + '</button>';
+  }).join("");
+  document.querySelectorAll("#match-box button").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(matchState.locked || b.classList.contains("gone")) return;
+      if(b.dataset.ok === "1"){
+        b.classList.add("gone");
+        matchState.cleared++;
+        document.getElementById("match-progress").textContent = matchState.cleared + " / " + MATCH_SETS[matchState.set].right.length;
+        if(matchState.cleared === MATCH_SETS[matchState.set].right.length){
+          document.getElementById("match-feedback").textContent = "全部消除！「" + MATCH_SETS[matchState.set].dynasty + "」的事物都归位了，误点 " + matchState.wrong + " 次。点「换个朝代」继续。";
+        }else{
+          document.getElementById("match-feedback").textContent = "对，「" + b.textContent + "」正是" + MATCH_SETS[matchState.set].dynasty + "的。继续！";
+        }
+      }else{
+        matchState.wrong++;
+        document.getElementById("match-wrong").textContent = matchState.wrong;
+        b.classList.add("err"); setTimeout(function(){ b.classList.remove("err"); }, 320);
+        document.getElementById("match-feedback").textContent = "「" + b.textContent + "」不属于" + MATCH_SETS[matchState.set].dynasty + "，再想想它属于谁。";
+      }
+    });
+  });
+}
+document.getElementById("match-next").addEventListener("click", function(){ matchStart(true); });
+matchStart(false);
+
+/* ===== 首页一屏：按顶栏实际高度适配 ===== */
+function fitHome(){
+  var v = document.getElementById("view-home");
+  if(!v) return;
+  if(document.body.dataset.route === "home"){
+    var t = document.querySelector(".topbar");
+    v.style.height = (window.innerHeight - (t ? t.offsetHeight : 64)) + "px";
+  }else{
+    v.style.height = "";
+  }
+}
+window.addEventListener("resize", fitHome);
+window.addEventListener("hashchange", function(){ setTimeout(fitHome, 0); });
+
 /* ===== 启动 ===== */
 router();
+fitHome();
 </script>
 <dialog id="pb-toc">
   <h3>目录</h3>
@@ -751,6 +1010,7 @@ router();
   <button class="primary-btn toc-close" id="toc-close" type="button">回到书页</button>
 </dialog>
 <script type="module">
+
 /* 中国历史立体图鉴绘本 · Three.js 真 3D 立体弹出书 */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -872,249 +1132,403 @@ function factGroup(title, text) {
   return g;
 }
 
-/* ============ 书本底座（恒定） ============ */
-function buildBook() {
-  const book = new THREE.Group();
-  book.add(B(7.6, .22, 5.4, P.frame, 0, -.11, 0));                 // 封面
-  book.add(B(7.2, .06, 5.0, P.seal, 0, -.24, 0));                 // 封底红边
-  book.add(B(.34, .3, 5.4, 0x5e3720, 0, .06, 0));                 // 书脊
-  for (const s of [-1, 1]) {
-    const leaf = new THREE.Group();
-    leaf.position.set(s * 1.78, .1, 0);
-    leaf.rotation.z = s * -0.035;
-    leaf.add(B(3.45, .22, 4.9, P.page, 0, 0, 0));                 // 厚纸页
-    for (let i = 0; i < 5; i++)                                   // 页缘层线
-      leaf.add(B(3.45, .008, 4.9, 0xe6d6b2, 0, -.06 + i * .028, 0));
-    book.add(leaf);
+/* ===== 纸雕书场景：书桌环境 + 多层镂空剪影 ===== */
+const PAPER = 0xf6ecd6, PAPER_BACK = 0xe9dcc0, WINE = 0x6d2331;
+
+function paperTexture() {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 128, 128);
+  const img = ctx.getImageData(0, 0, 128, 128);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const n = 232 + Math.random() * 23;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = n;
   }
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 3);
+  return tex;
+}
+const PAPER_TEX = paperTexture();
+function paperMat(color) {
+  return new THREE.MeshStandardMaterial({ color, roughness: .92, map: PAPER_TEX });
+}
+function extrude(shape, color, depth = .05) {
+  const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 10 });
+  const m = new THREE.Mesh(geo, paperMat(color));
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function rectShape(x, y, w, h) {
+  const s = new THREE.Shape();
+  s.moveTo(x, y); s.lineTo(x + w, y); s.lineTo(x + w, y + h); s.lineTo(x, y + h); s.closePath();
+  return s;
+}
+function archHole(cx, y, w, h) {                       // 拱形窗洞：下矩形+上半圆
+  const p = new THREE.Path();
+  const r = w / 2;
+  p.moveTo(cx - r, y); p.lineTo(cx + r, y); p.lineTo(cx + r, y + h - r);
+  p.absarc(cx, y + h - r, r, 0, Math.PI, false);
+  p.lineTo(cx - r, y); p.closePath();
+  return p;
+}
+function polyShape(pts) {
+  const s = new THREE.Shape();
+  s.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) s.lineTo(pts[i][0], pts[i][1]);
+  s.closePath();
+  return s;
+}
+
+/* --- 剪影构件（底边 y=0，居中 x=0） --- */
+function paifangShape() {                              // 三间牌坊：完整轮廓+三间拱洞
+  const s = polyShape([[-2.6, 0], [2.6, 0], [2.6, 2.2], [2.9, 2.35], [2.5, 2.6], [1.4, 2.75],
+    [1.5, 3.0], [1.2, 3.15], [-1.2, 3.15], [-1.5, 3.0], [-1.4, 2.75], [-2.5, 2.6],
+    [-2.9, 2.35], [-2.6, 2.2]]);
+  s.holes.push(archHole(-1.6, 0, .85, 1.95));
+  s.holes.push(archHole(0, 0, 1.6, 2.1));
+  s.holes.push(archHole(1.6, 0, .85, 1.95));
+  s.holes.push(rectShape(-.5, 2.35, 1.0, .4));         // 匾额
+  return s;
+}
+function pagodaShape(levels = 7) {                     // 大雁塔立面
+  const s = new THREE.Shape();
+  let w = 2.4, y = 0;
+  s.moveTo(-w / 2 - .2, 0);
+  for (let i = 0; i < levels; i++) {
+    s.lineTo(-w / 2, y); s.lineTo(-w / 2, y + .34); s.lineTo(-w / 2 - .22, y + .4);
+    s.lineTo(-w / 2 - .26, y + .48); s.lineTo(-w / 2 + .06, y + .52);
+    y += .52; w *= .86;
+  }
+  s.lineTo(-.05, y + .3); s.lineTo(0, y + .42); s.lineTo(.05, y + .3);
+  for (let i = levels - 1; i >= 0; i--) {
+    w /= .86; y -= .52;
+    s.lineTo(w / 2 - .06, y + .52); s.lineTo(w / 2 + .26, y + .48);
+    s.lineTo(w / 2 + .22, y + .4); s.lineTo(w / 2, y + .34); s.lineTo(w / 2, y);
+  }
+  s.lineTo(2.4 / 2 + .2, 0); s.closePath();
+  let wy = .06, ww = 2.4;
+  for (let i = 0; i < levels; i++) {
+    s.holes.push(archHole(0, wy, .3, .34));
+    if (i < 3) { s.holes.push(archHole(-ww * .3, wy, .2, .3)); s.holes.push(archHole(ww * .3, wy, .2, .3)); }
+    wy += .52; ww *= .86;
+  }
+  return s;
+}
+function wallShape() {                                 // 长城立面：城垛+烽火台
+  const s = polyShape([[-3.1, 0], [-3.1, 1.0], [-2.2, 1.15], [-1.4, 1.0], [-.4, 1.2],
+    [.6, 1.05], [1.6, 1.25], [3.1, 1.1], [3.1, 0]]);
+  s.holes.push(archHole(-2.0, .25, .4, .55));
+  s.holes.push(archHole(.4, .25, .4, .55));
+  s.holes.push(archHole(2.2, .25, .4, .55));
+  return s;
+}
+function crenellation(x, y) {                          // 单个城垛/烽火台
+  const s = rectShape(x, y, .3, .22);
+  return s;
+}
+function beaconShape() {                               // 烽火台
+  const s = polyShape([[-.5, 0], [-.4, 1.5], [-.55, 1.5], [-.55, 1.75], [.55, 1.75], [.55, 1.5], [.4, 1.5], [.5, 0]]);
+  s.holes.push(archHole(0, .35, .34, .6));
+  return s;
+}
+function soldierShape() {                              // 兵马俑立面
+  const s = polyShape([[-.3, 0], [-.3, .1], [-.22, .12], [-.24, .9], [-.3, 1.0], [-.2, 1.06],
+    [-.16, 1.2], [-.2, 1.28], [-.16, 1.4], [-.1, 1.44], [-.08, 1.56], [.08, 1.56], [.1, 1.44],
+    [.16, 1.4], [.2, 1.28], [.16, 1.2], [.2, 1.06], [.3, 1.0], [.24, .9], [.22, .12], [.3, .1], [.3, 0]]);
+  s.holes.push(rectShape(-.12, .62, .24, .16));       // 甲片
+  return s;
+}
+function dingShape() {                                 // 青铜鼎剪影：器身+双耳+双腿
+  const s = new THREE.Shape();
+  s.moveTo(-1.35, .5);
+  s.lineTo(-1.35, 1.9); s.lineTo(-1.52, 1.95); s.lineTo(-1.52, 2.35);
+  s.lineTo(-1.08, 2.35); s.lineTo(-1.08, 2.0); s.lineTo(1.08, 2.0);
+  s.lineTo(1.08, 2.35); s.lineTo(1.52, 2.35); s.lineTo(1.52, 1.95);
+  s.lineTo(1.35, 1.9); s.lineTo(1.35, .5);
+  s.lineTo(1.0, .5); s.lineTo(.95, 0); s.lineTo(.62, 0); s.lineTo(.66, .5);
+  s.lineTo(-.66, .5); s.lineTo(-.62, 0); s.lineTo(-.95, 0); s.lineTo(-1.0, .5);
+  s.closePath();
+  s.holes.push(rectShape(-.85, 1.05, .42, .45));
+  s.holes.push(rectShape(-.21, 1.05, .42, .45));
+  s.holes.push(rectShape(.43, 1.05, .42, .45));
+  s.holes.push(rectShape(-1.1, .62, 2.2, .1));         // 箍线
+  return s;
+}
+function bellRackShape() {                             // 编钟架：双柱两梁，钟形镂空
+  const s = rectShape(-2.4, 0, 4.8, 2.6);
+  s.holes.push(rectShape(-2.1, 0, 4.2, 2.3));          // 中间掏空，只留框
+  for (let i = 0; i < 4; i++) {
+    const cx = -1.5 + i * 1.0;
+    s.holes.push(archHole(cx, 1.35, .5, .7));          // 上层钟
+    s.holes.push(archHole(cx, .25, .62, .85));         // 下层钟
+  }
+  return s;
+}
+function grottoShape() {                               // 佛窟：大拱龛
+  const s = new THREE.Shape();
+  s.moveTo(-1.3, 0); s.lineTo(1.3, 0); s.lineTo(1.3, 1.6);
+  s.absarc(0, 1.6, 1.3, 0, Math.PI, false);
+  s.lineTo(-1.3, 0); s.closePath();
+  s.holes.push(archHole(0, .12, 1.6, 2.2));
+  return s;
+}
+function buddhaShape() {                               // 坐佛剪影
+  return polyShape([[0, 1.5], [-.2, 1.42], [-.26, 1.24], [-.2, 1.1], [-.42, 1.0],
+    [-.5, .6], [-.75, .42], [-.85, .2], [-.9, 0], [.9, 0], [.85, .2], [.75, .42], [.5, .6],
+    [.42, 1.0], [.2, 1.1], [.26, 1.24], [.2, 1.42]]);
+}
+function shipShape() {                                 // 宝船：弧底船身+三面帆
+  const s = new THREE.Shape();
+  s.moveTo(-2.2, .5);
+  s.quadraticCurveTo(0, -.25, 2.2, .5);
+  s.lineTo(2.05, .95); s.lineTo(1.6, .85); s.lineTo(1.55, 1.0);
+  s.lineTo(-1.7, 1.0); s.lineTo(-1.8, .85); s.lineTo(-2.1, .95);
+  s.closePath();
+  s.holes.push(rectShape(-1.2, .45, .3, .25));
+  s.holes.push(rectShape(-.15, .45, .3, .25));
+  s.holes.push(rectShape(.9, .45, .3, .25));
+  return s;
+}
+function sailShape(w, h) {                             // 帆（带竹篾横条洞）
+  const s = polyShape([[-w / 2, 0], [w / 2, 0], [w / 2 - .12, h], [-w / 2 + .06, h]]);
+  for (let i = 1; i <= 3; i++) s.holes.push(rectShape(-w / 2 + .08, h * i / 4, w - .2, .05));
+  return s;
+}
+function palaceShape() {                               // 重檐宫殿立面
+  const s = polyShape([[-2.9, 0], [2.9, 0], [2.9, .3], [2.5, .3], [2.5, .45], [2.2, .45],
+    [2.2, 1.5], [2.75, 1.65], [2.9, 1.85], [2.5, 2.0], [1.6, 2.05], [1.6, 2.5],
+    [2.0, 2.6], [2.1, 2.78], [1.7, 2.9], [.35, 2.98], [0, 3.25], [-.35, 2.98],
+    [-1.7, 2.9], [-2.1, 2.78], [-2.0, 2.6], [-1.6, 2.5], [-1.6, 2.05], [-2.5, 2.0],
+    [-2.9, 1.85], [-2.75, 1.65], [-2.2, 1.5], [-2.2, .45], [-2.5, .45], [-2.5, .3], [-2.9, .3]]);
+  for (let i = -2; i <= 2; i++) s.holes.push(rectShape(i * .78 - .2, .5, .4, .95));
+  s.holes.push(rectShape(-.45, 2.15, .9, .3));
+  return s;
+}
+function houseShape() {                                // 市井小屋
+  const s = polyShape([[-.7, 0], [.7, 0], [.7, .8], [.95, .85], [0, 1.45], [-.95, .85], [-.7, .8]]);
+  s.holes.push(archHole(0, .05, .34, .55));
+  s.holes.push(rectShape(-.5, .35, .22, .3));
+  return s;
+}
+function camelShape() {                                // 骆驼剪影
+  return polyShape([[-1.0, .45], [-1.05, .8], [-.8, .95], [-.55, 1.15], [-.35, 1.2],
+    [-.15, .95], [.15, .95], [.35, 1.2], [.55, 1.15], [.75, .9], [.8, .7], [.9, .75],
+    [1.0, 1.25], [1.15, 1.45], [1.4, 1.5], [1.5, 1.38], [1.3, 1.3], [1.25, 1.05],
+    [1.1, .6], [.95, .45], [.9, 0], [.75, 0], [.72, .4], [.35, .42], [.3, 0], [.15, 0],
+    [.18, .42], [-.5, .42], [-.55, 0], [-.7, 0], [-.68, .42], [-.9, .4], [-.95, 0], [-1.1, 0]]);
+}
+
+/* --- 摆件与书桌 --- */
+function woodTexture() {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 512;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#6b4426'; ctx.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 90; i++) {
+    const y = Math.random() * 512;
+    ctx.strokeStyle = `rgba(${30 + Math.random() * 40},${18 + Math.random() * 22},8,${.12 + Math.random() * .25})`;
+    ctx.lineWidth = 1 + Math.random() * 5;
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    for (let x = 0; x <= 512; x += 32) ctx.lineTo(x, y + Math.sin(x * .02 + i) * 6 + Math.random() * 3);
+    ctx.stroke();
+  }
+  for (let i = 0; i < 4000; i++) {
+    ctx.fillStyle = `rgba(0,0,0,${Math.random() * .06})`;
+    ctx.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 3);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+function buildBook() {                                 // 90° 打开的纸雕书
+  const book = new THREE.Group();
+  book.add(B(8.5, .34, 6.1, 0x5e2a22, 0, .17, .1));                 // 封面（底）
+  for (let i = 0; i < 10; i++)                                       // 底页页缘层线
+    book.add(B(8.1, .02, 5.75, i % 2 ? 0xefe4c8 : 0xe0d0ac, 0, .36 + i * .022, .1));
+  book.add(B(8.1, .06, 5.75, PAPER, 0, .6, .1));                    // 底页
+  const back = new THREE.Group();                                   // 竖页
+  back.add(B(8.5, 6.0, .34, 0x5e2a22, 0, 3.0, 0));
+  for (let i = 0; i < 10; i++)
+    back.add(B(8.1, 5.75, .02, i % 2 ? 0xefe4c8 : 0xe0d0ac, 0, 3.0, .2 + i * .022));
+  back.add(B(8.1, 5.75, .06, PAPER, 0, 3.0, .44));
+  back.position.set(0, 0, -2.75); back.rotation.x = .06;            // 略后仰
+  book.add(back);
+  const board = B(7.4, 5.0, .05, WINE, 0, 2.95, .55);               // 酒红衬板随竖页同转
+  back.add(board);
   return book;
 }
-
-/* ============ 文物小模型 ============ */
-function miniDing(scale = 1) {                                     // 青铜鼎
+function buildProps() {
   const g = new THREE.Group();
-  g.add(B(.9, .62, .9, P.bronze, 0, .75, 0));
-  g.add(B(1.0, .1, 1.0, P.bronzeDark, 0, 1.08, 0));
-  for (const sx of [-1, 1]) for (const sz of [-1, 1])
-    g.add(C(.07, .5, P.bronzeDark, sx * .34, .25, sz * .34));
+  const globe = new THREE.Group();                                  // 地球仪
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#2f6f7a'; ctx.fillRect(0, 0, 256, 128);
+  ctx.fillStyle = '#e8d9a8';
+  [[40, 30, 60, 40], [120, 45, 46, 50], [200, 70, 34, 30], [80, 90, 26, 24]].forEach(([x, y, w, h]) => {
+    ctx.beginPath(); ctx.ellipse(x, y, w / 2, h / 2, .4, 0, Math.PI * 2); ctx.fill();
+  });
+  const gtex = new THREE.CanvasTexture(cv); gtex.colorSpace = THREE.SRGBColorSpace;
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(1.05, 24, 18), new THREE.MeshStandardMaterial({ map: gtex, roughness: .5 }));
+  sphere.position.y = 1.6; sphere.rotation.z = .3; sphere.castShadow = true; globe.add(sphere);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.25, .045, 8, 32), mat(0xc9a24b, { metalness: .6, roughness: .35 }));
+  ring.position.y = 1.6; ring.rotation.x = Math.PI / 2 - .4; globe.add(ring);
+  globe.add(C(.08, .5, 0xc9a24b, 0, .45, 0));
+  globe.add(C(.62, .14, 0x4a3524, 0, .07, 0, .7));
+  globe.position.set(-6.4, 0, -1.4); g.add(globe);
+
+  const frame = new THREE.Group();                                  // 相框（显示章名）
+  const fcv = document.createElement('canvas'); fcv.width = 256; fcv.height = 192;
+  const ftex = new THREE.CanvasTexture(fcv); ftex.colorSpace = THREE.SRGBColorSpace;
+  window.updateFramePhoto = function (idx) {
+    const c = CHAPTERS[idx];
+    fcv.getContext('2d').fillStyle = '#f3e7c8';
+    const c2 = fcv.getContext('2d');
+    c2.fillStyle = '#f3e7c8'; c2.fillRect(0, 0, 256, 192);
+    c2.fillStyle = '#9e2b25'; c2.fillRect(14, 14, 44, 44);
+    c2.fillStyle = '#f3e7c8'; c2.font = '30px "Noto Serif SC",serif'; c2.textAlign = 'center';
+    c2.fillText('历', 36, 47);
+    c2.fillStyle = '#3a2a1c'; c2.font = 'bold 34px "Noto Serif SC",serif';
+    c2.fillText(c.name, 128, 105);
+    c2.font = '15px "Noto Serif SC",serif'; c2.fillStyle = '#7c6a4f';
+    c2.fillText(c.sub, 128, 140);
+    ftex.needsUpdate = true;
+  };
+  frame.add(B(1.9, 1.5, .08, 0x4a3524, 0, 1.15, 0));
+  const photo = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 1.26), new THREE.MeshStandardMaterial({ map: ftex, roughness: .8 }));
+  photo.position.set(0, 1.15, .05); frame.add(photo);
+  const leg = B(.08, .9, .06, 0x4a3524, 0, .55, -.35); leg.rotation.x = -.35; frame.add(leg);
+  frame.position.set(-4.9, 0, 1.9); frame.rotation.y = .5; g.add(frame);
+
+  const scissors = new THREE.Group();                               // 剪刀
   for (const s of [-1, 1]) {
-    const ear = new THREE.Mesh(new THREE.TorusGeometry(.14, .045, 6, 10, Math.PI), mat(P.bronze));
-    ear.position.set(s * .32, 1.2, 0); ear.castShadow = true; g.add(ear);
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(.2, .045, 8, 20), mat(0xc9a24b, { metalness: .7, roughness: .3 }));
+    ring2.rotation.x = Math.PI / 2; ring2.position.set(s * .2, .05, .55); scissors.add(ring2);
+    const blade = B(.07, .02, 1.1, 0xb9bcc2, s * .09, .05, -.2);
+    blade.rotation.y = s * .12; scissors.add(blade);
   }
-  g.add(B(.94, .07, .94, P.gold, 0, .86, 0));
-  g.scale.setScalar(scale);
-  return g;
-}
-function miniSoldier(scale = 1) {                                  // 兵马俑
-  const g = new THREE.Group();
-  const c = 0x8f6b46;
-  g.add(C(.2, .8, c, 0, .62, 0, .27));
-  g.add(C(.26, .08, 0x6f4f30, 0, .95, 0));
-  g.add(S(.17, 0xb99a71, 0, 1.18, 0));
-  g.add(C(.16, .13, 0x6f4f30, 0, 1.33, 0, .13));
-  for (const s of [-1, 1]) g.add(C(.06, .55, c, s * .27, .66, 0, .05));
-  g.add(B(.4, .12, .34, 0x4a3524, 0, .06, 0));
-  g.scale.setScalar(scale);
-  return g;
-}
-function miniTower(scale = 1, levels = 5) {                        // 大雁塔式方塔
-  const g = new THREE.Group();
-  for (let i = 0; i < levels; i++) {
-    const w = .95 - i * .12;
-    g.add(B(w, .32, w, 0xb08a5a, 0, .3 + i * .42, 0));
-    g.add(B(w + .22, .07, w + .22, P.frame, 0, .5 + i * .42, 0));
+  scissors.position.set(5.6, 0, 2.2); scissors.rotation.y = -.5; g.add(scissors);
+  for (let i = 0; i < 3; i++) {                                     // 散落纸屑
+    const p = B(.3, .01, .22, PAPER, 4.6 + i * .5, .02, 3.1 + (i % 2) * .4);
+    p.rotation.y = i * .8; g.add(p);
   }
-  g.add(C(.02, .4, P.gold, 0, .35 + levels * .42, 0, .07, 6));
-  g.scale.setScalar(scale);
-  return g;
-}
-function miniBoat(scale = 1, masts = 1) {                          // 帆船
-  const g = new THREE.Group();
-  const hull = B(1.5, .28, .5, P.wood, 0, .2, 0);
-  g.add(hull);
-  g.add(B(1.1, .1, .56, 0x6b4a2c, 0, .36, 0));
-  for (let i = 0; i < masts; i++) {
-    const x = masts === 1 ? 0 : -.5 + i * .5;
-    g.add(C(.025, 1.2, 0x5e3720, x, .95, 0, .02, 6));
-    g.add(B(.5, .7, .03, P.page, x + .08, 1.0, 0));
-    g.add(B(.5, .05, .04, P.seal, x + .08, 1.32, 0));
-  }
-  g.scale.setScalar(scale);
-  return g;
-}
-function miniCamel(scale = 1) {                                    // 骆驼
-  const g = new THREE.Group();
-  const c = 0xc9a06b;
-  const body = S(.3, c, 0, .62, 0); body.scale.set(1.5, .85, .7); g.add(body);
-  for (const s of [-1, 1]) g.add(S(.16, c, s * .14, .88, 0));
-  const neck = C(.09, .55, c, .4, .88, 0, .08); neck.rotation.z = -.45; g.add(neck);
-  const head = S(.11, c, .58, 1.1, 0); head.scale.set(1.4, .8, .8); g.add(head);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(C(.05, .5, c, sx * .26, .25, sz * .1, .04));
-  g.add(B(.34, .1, .4, P.seal, -.05, .78, 0));
-  g.scale.setScalar(scale);
-  return g;
-}
-function miniPalace(scale = 1) {                                   // 重檐宫殿
-  const g = new THREE.Group();
-  g.add(B(1.9, .16, 1.4, 0xcfc4a4, 0, .08, 0));
-  g.add(B(1.5, .12, 1.05, 0xddd2b2, 0, .22, 0));
-  g.add(B(1.4, .5, .9, 0xa34a32, 0, .53, 0));
-  for (let i = -2; i <= 2; i++) g.add(C(.05, .5, 0x8e3b2a, i * .3, .53, .47));
-  const r1 = new THREE.Mesh(new THREE.ConeGeometry(1.05, .4, 4), mat(P.roof));
-  r1.rotation.y = Math.PI / 4; r1.scale.z = .78; r1.position.y = .98; r1.castShadow = true; g.add(r1);
-  g.add(B(1.0, .28, .62, 0xa34a32, 0, 1.24, 0));
-  const r2 = new THREE.Mesh(new THREE.ConeGeometry(.8, .38, 4), mat(P.roof));
-  r2.rotation.y = Math.PI / 4; r2.scale.z = .78; r2.position.y = 1.56; r2.castShadow = true; g.add(r2);
-  g.add(B(.5, .07, .07, P.gold, 0, 1.78, 0));
-  g.scale.setScalar(scale);
   return g;
 }
 
-/* ============ 五章场景 ============ */
+/* --- 五章纸雕场景 --- */
+function layerGroup(title, text) { return factGroup(title, text); }
 const BUILDERS = [
-  /* 第1章 总览：时间长河 + 四座时代碑 */
-  function buildOverview() {
+  function buildOverview() {                                       // 总览：三进时间长廊
     const root = new THREE.Group();
-    const river = factGroup('时间长河', '从先秦的礼乐青铜，到秦汉的大一统，再到隋唐的开放与宋元明清的繁盛，中华文明绵延数千年未曾中断。点击四座时代碑，查看各阶段的标签。');
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-2.9, .3, 1.7), new THREE.Vector3(-1.4, .3, .6),
-      new THREE.Vector3(.2, .3, 1.4), new THREE.Vector3(1.6, .3, .4), new THREE.Vector3(2.9, .3, 1.5),
-    ]);
-    const water = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, .22, 8, false), mat(0x6f9db5, { roughness: .35 }));
-    water.scale.y = .35; water.receiveShadow = true; river.add(water);
-    root.add(river);
-    const stops = [
-      { x: -2.7, z: -.9, model: miniDing(.85), title: '先秦 · 文明起源', text: '约前2070—前221。夏商周奠基礼乐与青铜文明，春秋战国百家争鸣，为统一帝国准备了思想与制度土壤。' },
-      { x: -.9, z: -1.3, model: miniSoldier(1.1), title: '秦汉 · 大一统', text: '前221—220。秦统一六国、书同文车同轨；汉通西域、兴儒学，确立中央集权的治理框架。' },
-      { x: 1.0, z: -1.2, model: miniTower(.85), title: '魏晋隋唐 · 交融与鼎盛', text: '220—907。分裂与融合交替，佛教传播、科举创立、运河贯通，最终酿成开放繁荣的盛唐气象。' },
-      { x: 2.8, z: -.8, model: miniBoat(.9, 2), title: '宋元明清 · 繁荣与转型', text: '960—1912。商品经济与科技进步，郑和远航、多民族统一，古代社会在近代前夜悄然转型。' },
+    const titles = [
+      ['起源 · 先秦', '夏商周奠基礼乐与青铜文明，春秋战国百家争鸣。这条长廊的第一进，是中华文明的童年。'],
+      ['一统 · 秦汉', '秦统一六国、书同文车同轨；汉通西域、兴儒学。第二进，是大一统格局的确立。'],
+      ['交融 · 隋唐宋元明清', '从盛唐的开放到宋元明清的繁荣与转型，长廊尽头，是走向近代前夜的中国。'],
     ];
-    for (const s of stops) {
-      const g = factGroup(s.title, s.text);
-      g.add(B(1.0, .3, 1.0, 0xd8c8a4, 0, .3, 0));
-      s.model.position.y = .45; g.add(s.model);
-      const seal = B(.3, .3, .06, P.seal, .45, .6, .5); seal.rotation.y = -.2; g.add(seal);
-      g.position.set(s.x, 0, s.z);
+    for (let i = 0; i < 3; i++) {
+      const g = layerGroup('时间长廊 · ' + titles[i][0], titles[i][1]);
+      const m = extrude(paifangShape(), i === 0 ? PAPER : PAPER_BACK);
+      const k = 1.18 - i * .2;
+      m.scale.setScalar(k);
+      m.position.set(0, .64, -.2 - i * 1.1);
+      g.add(m);
       root.add(g);
     }
-    return root;
-  },
-
-  /* 第2章 先秦：青铜鼎 + 竹简 + 编钟 */
-  function buildXianqin() {
-    const root = new THREE.Group();
-    const ding = factGroup('青铜鼎 · 国之重器', '商周青铜文明达到高峰，鼎是权力与礼制的象征，常用于祭祀与宴飨。司母戊鼎等重器展示了高超的铸造工艺，青铜器上的金文也是研究早期历史的重要材料。');
-    const d = miniDing(1.9); d.position.set(-1.7, .2, -.7); ding.add(d);
-    ding.add(B(1.9, .14, 1.9, 0xd8c8a4, -1.7, .13, -.7));
+    const ding = layerGroup('青铜鼎 · 文明起点', '长廊左侧的青铜鼎，代表先秦青铜文明：鼎是权力与礼制的象征，金文记录着早期的历史。');
+    const d = extrude(dingShape(), PAPER); d.scale.setScalar(.8); d.position.set(-3.1, .64, .6); ding.add(d);
     root.add(ding);
-
-    const slips = factGroup('竹简与甲骨文', '纸发明之前，人们把文字写在竹木简牍上，用绳编联成册；商代人还将占卜记录刻在龟甲兽骨上，即甲骨文。它们让三千年前的思想与政事得以留存。');
-    for (let i = 0; i < 9; i++) slips.add(B(.14, .06, 1.15, 0xd8b878, .6 + i * .19, .32 + Math.sin(i * .6) * .04, .4));
-    for (const z of [.05, .75]) slips.add(B(1.75, .02, .03, 0x8a6a45, 1.36, .37, z));
-    root.add(slips);
-
-    const bells = factGroup('编钟 · 礼乐之声', '西周礼乐制度以编钟为代表。成组青铜钟按音高排列悬挂，敲击可奏完整乐曲，曾侯乙编钟是战国早期礼乐文明的巅峰之作。');
-    bells.add(B(2.0, .12, .16, P.frame, 1.2, 1.35, -1.3));
-    for (const s of [-1, 1]) bells.add(C(.07, 1.3, P.wood, 1.2 + s * .95, .68, -1.3));
-    for (let i = 0; i < 3; i++) {
-      const bell = new THREE.Group();
-      bell.add(C(.16 + i * .04, .42 + i * .1, P.bronze, 0, 0, 0, .12 + i * .04));
-      bell.add(C(.02, .12, P.bronzeDark, 0, .28 + i * .05, 0));
-      bell.position.set(.6 + i * .55, .95, -1.3);
-      bells.add(bell);
-    }
-    root.add(bells);
+    const tower = layerGroup('大雁塔 · 盛世见证', '右侧的塔影，代表魏晋隋唐：佛教传播、科举创立、运河贯通，酿成盛唐气象。');
+    const t = extrude(pagodaShape(5), PAPER); t.scale.setScalar(.72); t.position.set(3.0, .64, .5); tower.add(t);
+    root.add(tower);
     return root;
   },
-
-  /* 第3章 秦汉：兵马俑 + 长城 + 丝路商队 */
-  function buildQinhan() {
+  function buildXianqin() {                                        // 先秦：编钟+鼎+竹简
     const root = new THREE.Group();
-    const army = factGroup('兵马俑 · 地下军团', '秦始皇陵兵马俑以真人大小的陶俑组成军阵，被誉为"世界第八大奇迹"。秦以此彰显统一六国的武功，也为后人留下研究秦代军制与工艺的实物档案。');
-    for (let i = 0; i < 3; i++) {
-      const s = miniSoldier(1.5); s.position.set(-2.5 + i * .62, .2, -.4); army.add(s);
+    const bells = layerGroup('编钟 · 礼乐之声', '西周礼乐制度以编钟为代表。成组青铜钟按音高排列悬挂，曾侯乙编钟是战国早期礼乐文明的巅峰。');
+    const br = extrude(bellRackShape(), PAPER_BACK); br.scale.setScalar(.82); br.position.set(1.5, .64, -1.4); bells.add(br);
+    root.add(bells);
+    const ding = layerGroup('青铜鼎 · 国之重器', '商周青铜文明达到高峰，鼎常用于祭祀与宴飨，是权力与礼制的象征；器身金文是研究早期历史的一手材料。');
+    const d = extrude(dingShape(), PAPER); d.scale.setScalar(1.3); d.position.set(-1.3, .64, .2); ding.add(d);
+    root.add(ding);
+    const slips = layerGroup('竹简与甲骨文', '纸发明之前，文字写在竹木简牍上编联成册；商代的甲骨文则刻在龟甲兽骨上，让三千年前的政事得以留存。');
+    for (let i = 0; i < 9; i++) {
+      const s = extrude(rectShape(0, 0, .17, .9), PAPER);
+      s.position.set(-2.6 + i * .22, .64, 1.1 + Math.sin(i * .5) * .1);
+      s.rotation.y = .1 * Math.sin(i);
+      slips.add(s);
     }
-    army.add(B(2.2, .14, 1.0, 0xd8c8a4, -1.9, .13, -.4));
-    root.add(army);
-
-    const wall = factGroup('长城 · 帝国屏障', '秦连接战国旧长城以御匈奴，历代续修。长城不仅是军事防线，也见证了农耕与游牧文明的碰撞和交流。');
-    for (let i = 0; i < 5; i++) wall.add(B(.72, .5, .3, 0xb3a487, .4 + i * .62, .45, -1.5 + Math.sin(i * 1.1) * .25));
-    for (const x of [.4, 2.9]) {
-      wall.add(B(.55, .9, .55, 0xa89a7d, x, .65, -1.5));
-      wall.add(B(.68, .12, .68, P.frame, x, 1.15, -1.5));
+    root.add(slips);
+    return root;
+  },
+  function buildQinhan() {                                         // 秦汉：长城+军团+丝路
+    const root = new THREE.Group();
+    const wall = layerGroup('长城 · 帝国屏障', '秦连接战国旧长城以御匈奴，历代续修。长城不仅是军事防线，也见证农耕与游牧文明的碰撞交流。');
+    for (let i = 0; i < 2; i++) {
+      const w = extrude(wallShape(), i ? PAPER_BACK : PAPER);
+      w.scale.y = 1.3;
+      w.position.set(0, .64 + i * .05, -1.2 - i * .8); w.scale.x = w.scale.z = 1 - i * .12; wall.add(w);
+    }
+    for (const x of [-2.2, .4, 2.4]) {
+      const b = extrude(beaconShape(), PAPER); b.position.set(x, .64, -1.0); wall.add(b);
+    }
+    for (let i = 0; i < 12; i++) {
+      const c = extrude(crenellation(0, 0), PAPER);
+      c.position.set(-2.9 + i * .5, 2.05 + Math.sin(i * 1.2) * .14, -1.2); wall.add(c);
     }
     root.add(wall);
-
-    const caravan = factGroup('丝绸之路商队', '前138年张骞出使西域，打通东西方交通。丝绸、瓷器与造纸术西传，良马、香料与乐舞东来，驼铃声声连起长安与地中海世界。');
-    for (let i = 0; i < 2; i++) {
-      const c = miniCamel(1.15); c.position.set(.6 + i * 1.3, .2, 1.2); c.rotation.y = -.4; caravan.add(c);
-    }
-    root.add(caravan);
-    return root;
-  },
-
-  /* 第4章 魏晋隋唐：大雁塔 + 运河 + 佛窟 */
-  function buildWeijinTang() {
-    const root = new THREE.Group();
-    const tower = factGroup('大雁塔 · 玄奘译经', '唐长安大雁塔为保存玄奘西行取回的佛经而建。玄奘西行与鉴真东渡，一取一传，是唐代中外文化交流的双向见证。');
-    const t = miniTower(1.9, 7); t.position.set(-2.0, .2, -.8); tower.add(t);
-    tower.add(B(1.9, .14, 1.9, 0xd8c8a4, -2.0, .13, -.8));
-    root.add(tower);
-
-    const canal = factGroup('大运河 · 南北动脉', '隋炀帝时期贯通的大运河连接海河、黄河、淮河、长江与钱塘江，促进南北经济文化交流，后世沿用千年。');
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-.2, .3, 1.6), new THREE.Vector3(.9, .3, .9), new THREE.Vector3(2.2, .3, 1.5),
-    ]);
-    const water = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, .3, 8, false), mat(0x6f9db5, { roughness: .35 }));
-    water.scale.y = .3; water.receiveShadow = true; canal.add(water);
-    const b = miniBoat(.8, 1); b.position.set(1.0, .25, 1.05); b.rotation.y = -.5; canal.add(b);
-    root.add(canal);
-
-    const grotto = factGroup('佛窟与壁画', '魏晋南北朝佛教广泛传播，敦煌莫高窟、龙门石窟等开凿兴盛，造像与壁画融合中外艺术风格；书法则有王羲之《兰亭序》被尊为行书典范。');
-    grotto.add(B(1.3, 1.5, .5, 0xb3a487, 1.9, .95, -1.3));
-    const arch = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .52, 16, 1, false, 0, Math.PI), mat(0x6f5b3f));
-    arch.rotation.z = Math.PI / 2; arch.rotation.y = Math.PI / 2;
-    arch.position.set(1.9, 1.25, -1.3); grotto.add(arch);
-    const buddha = new THREE.Group();
-    buddha.add(S(.16, P.gold, 0, .62, 0));
-    buddha.add(C(.2, .4, P.gold, 0, .3, 0, .3));
-    buddha.position.set(1.9, .35, -.95); grotto.add(buddha);
-    root.add(grotto);
-    return root;
-  },
-
-  /* 第5章 宋元明清：宝船 + 宫殿 + 活字 + 市井 */
-  function buildSongYuanMingQing() {
-    const root = new THREE.Group();
-    const ship = factGroup('郑和宝船 · 七下西洋', '1405—1433年，郑和七下西洋，船队远航西太平洋与印度洋，抵达东非海岸，是世界航海史上的壮举，也促进了海上贸易与中外往来。');
-    const s = miniBoat(1.9, 3); s.position.set(-1.8, .25, -.6); ship.add(s);
-    const water = B(2.6, .06, 1.4, 0x6f9db5, -1.8, .2, -.6); water.material.roughness = .35; ship.add(water);
-    root.add(ship);
-
-    const palace = factGroup('紫禁城 · 明清宫城', '明清两代皇宫紫禁城（今北京故宫）是世界上现存规模最大、保存最完整的木结构宫殿建筑群，体现了古代皇权的礼制秩序与营造技艺。');
-    const p = miniPalace(1.1); p.position.set(1.6, .2, -1.0); palace.add(p);
-    root.add(palace);
-
-    const print = factGroup('活字印刷 · 知识的普及', '北宋毕昇发明泥活字印刷术，单个字粒可反复排版使用，大大提高印刷效率，推动书籍传播与市民文化兴盛。');
-    print.add(B(1.0, .1, .8, P.frame, 1.4, .26, 1.2));
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++)
-      print.add(B(.16, .14, .16, (i + j) % 3 ? 0x6b5136 : P.seal, 1.08 + i * .21, .38, .98 + j * .2));
-    root.add(print);
-
-    const market = factGroup('市井长卷 · 《清明上河图》', '宋代城市打破坊市界限，商铺酒肆沿街而设，《清明上河图》描绘了汴京的繁华市井，是研究宋代商品经济与市民生活的珍贵图像。');
+    const army = layerGroup('兵马俑 · 地下军团', '秦始皇陵兵马俑以真人大小的陶俑组成军阵，被称为"世界第八大奇迹"，是研究秦代军制与工艺的实物档案。');
     for (let i = 0; i < 3; i++) {
-      const h = new THREE.Group();
-      h.add(B(.5, .4, .45, 0xcbb389, 0, .2, 0));
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(.45, .3, 4), mat(0x6f5b3f));
-      roof.rotation.y = Math.PI / 4; roof.position.y = .55; roof.castShadow = true; h.add(roof);
-      h.position.set(-.6 + i * .55, .2, 1.5); market.add(h);
+      const s = extrude(soldierShape(), PAPER);
+      s.scale.setScalar(1.35); s.position.set(-2.4 + i * .85, .64, .9); army.add(s);
     }
+    root.add(army);
+    const silk = layerGroup('丝绸之路商队', '前138年张骞出使西域，打通东西交通。丝绸、瓷器与造纸术西传，良马、香料与乐舞东来。');
+    const cam = extrude(camelShape(), PAPER); cam.scale.setScalar(1.1); cam.position.set(2.2, .64, .9); silk.add(cam);
+    root.add(silk);
+    return root;
+  },
+  function buildWeijinTang() {                                     // 魏晋隋唐：塔+佛窟+运河
+    const root = new THREE.Group();
+    const tower = layerGroup('大雁塔 · 玄奘译经', '唐长安大雁塔为保存玄奘西行取回的佛经而建。玄奘西行与鉴真东渡，一取一传，见证唐代中外文化交流。');
+    const t = extrude(pagodaShape(7), PAPER); t.scale.setScalar(1.05); t.position.set(-1.6, .64, -1.1); tower.add(t);
+    root.add(tower);
+    const grotto = layerGroup('佛窟与壁画', '魏晋南北朝佛教广泛传播，敦煌莫高窟、龙门石窟开凿兴盛；书法则有王羲之《兰亭序》被尊为行书典范。');
+    const gr = extrude(grottoShape(), PAPER); gr.scale.setScalar(1.1); gr.position.set(1.8, .64, -.9); grotto.add(gr);
+    const bu = extrude(buddhaShape(), PAPER_BACK); bu.scale.setScalar(1.15); bu.position.set(1.8, .68, -.75); grotto.add(bu);
+    root.add(grotto);
+    const canal = layerGroup('大运河 · 南北动脉', '隋贯通的大运河连接五大水系，促进南北经济文化交流，后世沿用千年。');
+    const water = B(4.6, .03, 1.2, 0x6f9db5, -.2, .64, 1.3); water.material.roughness = .3; canal.add(water);
+    const sh = extrude(shipShape(), PAPER); sh.scale.setScalar(.55); sh.position.set(-1.0, .66, 1.2); canal.add(sh);
+    const sa = extrude(sailShape(.8, .9), PAPER); sa.position.set(-.9, 1.15, 1.22); canal.add(sa);
+    root.add(canal);
+    return root;
+  },
+  function buildSongYuanMingQing() {                               // 宋元明清：宫城+宝船+市井
+    const root = new THREE.Group();
+    const palace = layerGroup('紫禁城 · 明清宫城', '明清皇宫紫禁城是世界上现存规模最大、保存最完整的木结构宫殿建筑群，体现皇权礼制与营造技艺。');
+    const p = extrude(palaceShape(), PAPER); p.position.set(.4, .64, -1.2); palace.add(p);
+    root.add(palace);
+    const ship = layerGroup('郑和宝船 · 七下西洋', '1405—1433年郑和七下西洋，船队抵达东非海岸，是世界航海史上的壮举。');
+    const sh = extrude(shipShape(), PAPER); sh.scale.setScalar(.85); sh.position.set(-2.0, .64, .6); ship.add(sh);
+    for (let i = 0; i < 3; i++) {
+      const sa = extrude(sailShape(.7 - i * .1, 1.1 - i * .15), PAPER);
+      sa.position.set(-2.7 + i * .62, 1.35, .62); ship.add(sa);
+    }
+    const water = B(3.4, .03, .9, 0x6f9db5, -2.0, .64, .7); water.material.roughness = .3; ship.add(water);
+    root.add(ship);
+    const market = layerGroup('市井与活字印刷', '宋代城市商铺酒肆沿街而设，《清明上河图》描绘汴京繁华；北宋毕昇发明活字印刷，推动书籍传播与市民文化兴盛。');
+    for (let i = 0; i < 2; i++) {
+      const h = extrude(houseShape(), PAPER); h.position.set(1.8 + i * 1.1, .64, 1.0); market.add(h);
+    }
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++)
+      market.add(B(.14, .16, .14, (i + j) % 3 ? 0x6b5136 : 0x9e2b25, 2.0 + i * .2, .72, 1.9 + j * .2));
     root.add(market);
     return root;
   },
 ];
 
-/* ============ 3D 场景初始化（进入展厅时才构建） ============ */
+/* ============ 场景初始化（进入展厅时构建） ============ */
 let inited = false;
 let resizeFn = null;
 function enterPopbook() {
@@ -1122,12 +1536,12 @@ function enterPopbook() {
   inited = true;
 const container = document.getElementById('scene-container');
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xefdfb9);
-scene.fog = new THREE.Fog(0xefdfb9, 18, 34);
+scene.background = new THREE.Color(0x2a1d12);
+scene.fog = new THREE.Fog(0x2a1d12, 16, 34);
 
-const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
-const INITIAL_POS = new THREE.Vector3(5.0, 5.2, 6.6);
-const INITIAL_TARGET = new THREE.Vector3(0, .6, 0);
+const camera = new THREE.PerspectiveCamera(40, 1, .1, 100);
+const INITIAL_POS = new THREE.Vector3(2.0, 5.8, 13.4);
+const INITIAL_TARGET = new THREE.Vector3(0, 1.6, -.3);
 camera.position.copy(INITIAL_POS);
 
 let renderer;
@@ -1141,6 +1555,8 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
 container.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -1148,27 +1564,30 @@ controls.target.copy(INITIAL_TARGET);
 controls.enableDamping = true;
 controls.dampingFactor = .08;
 controls.minDistance = 5;
-controls.maxDistance = 20;
-controls.maxPolarAngle = 1.32;
+controls.maxDistance = 18;
+controls.maxPolarAngle = 1.45;
 controls.minPolarAngle = .15;
 controls.update();
 controls.saveState();
 
-scene.add(new THREE.HemisphereLight(0xfff6e0, 0x8a6a45, 1.05));
-const sun = new THREE.DirectionalLight(0xffe9c4, 1.7);
-sun.position.set(5, 10, 6);
+scene.add(new THREE.HemisphereLight(0xffeedd, 0x33241a, .5));
+const sun = new THREE.DirectionalLight(0xffdfb0, 2.6);      // 左上台灯暖光
+sun.position.set(-5, 9, 5);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.left = -8; sun.shadow.camera.right = 8;
-sun.shadow.camera.top = 8; sun.shadow.camera.bottom = -8;
+sun.shadow.camera.left = -10; sun.shadow.camera.right = 10;
+sun.shadow.camera.top = 10; sun.shadow.camera.bottom = -10;
+sun.shadow.radius = 4;
 scene.add(sun);
-const fill = new THREE.DirectionalLight(0xcfe0ff, .35);
-fill.position.set(-6, 4, -4); scene.add(fill);
+const rim = new THREE.DirectionalLight(0x9db4d8, .5);       // 冷色轮廓光
+rim.position.set(4, 5, -6); scene.add(rim);
 
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), mat(0xe2cda3));
-ground.rotation.x = -Math.PI / 2; ground.position.y = -.36; ground.receiveShadow = true;
-scene.add(ground);
+const desk = new THREE.Mesh(new THREE.PlaneGeometry(90, 90),
+  new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: .55 }));
+desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true;
+scene.add(desk);
 scene.add(buildBook());
+scene.add(buildProps());
 
 /* ============ 章节切换与弹起动画 ============ */
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1190,6 +1609,7 @@ function switchChapter(index) {
   popping = REDUCED ? null : { group, t: 0 };
   hideFact();
   renderChapterUI(index);
+  if (window.updateFramePhoto) window.updateFramePhoto(index);
 }
 
 /* ============ 射线拾取 · 知识点浮层 ============ */
@@ -1316,6 +1736,7 @@ function maybeEnter() {
 }
 window.addEventListener('hashchange', maybeEnter);
 maybeEnter();
+
 
 </script>
 </body>
